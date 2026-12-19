@@ -1,8 +1,34 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>碎星遠征隊 Starshard Expedition</title><style>body{margin:0;background:#10131f;color:#e8dcc0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}#l{text-align:center}</style></head><body><div id="l">碎星遠征隊載入中…<br><span id="p">0%</span></div><script>
-(async()=>{const parts=["part-00.txt", "part-01.txt", "part-02.txt", "part-03.txt", "part-04.txt", "part-05.txt", "part-06.txt", "part-07.txt", "part-08.txt", "part-09.txt", "part-10.txt", "part-11.txt", "part-12.txt", "part-13.txt", "part-14.txt", "part-15.txt", "part-16.txt", "part-17.txt", "part-18.txt"];const bufs=[];let done=0;
-for(const p of parts){const r=await fetch(p+"?v=1.7.3-pt");if(!r.ok)throw new Error(p);bufs.push(await r.arrayBuffer());done++;document.getElementById("p").textContent=Math.round(done/parts.length*100)+"%";}
-const total=bufs.reduce((a,b)=>a+b.byteLength,0);const merged=new Uint8Array(total);let off=0;
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>碎星遠征隊 Starshard Expedition</title><style>body{margin:0;background:#10131f;color:#e8dcc0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}#l{text-align:center;width:72vw;max-width:340px}#bar{height:10px;border:1px solid #c8a75a;border-radius:6px;margin:14px 0 8px;overflow:hidden}#fill{height:100%;width:0;background:linear-gradient(90deg,#c8a75a,#ffe9a8);transition:width .15s}</style></head><body><div id="l">碎星遠征隊載入中…<div id="bar"><div id="fill"></div></div><span id="p">0%</span></div><script>
+(async()=>{
+const V="1.7.4-pt",parts=["part-00.txt", "part-01.txt", "part-02.txt", "part-03.txt", "part-04.txt", "part-05.txt", "part-06.txt", "part-07.txt", "part-08.txt", "part-09.txt", "part-10.txt", "part-11.txt", "part-12.txt", "part-13.txt"],sizes=[3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 3000000, 2910040];
+const totalBytes=sizes.reduce((a,b)=>a+b,0);
+const got=new Array(parts.length).fill(0),bufs=new Array(parts.length);
+const el=document.getElementById("p"),fill=document.getElementById("fill");
+function show(){const done=got.reduce((a,b)=>a+b,0);const pc=Math.min(100,Math.round(done/totalBytes*100));el.textContent=pc+"%（"+(done/1048576).toFixed(1)+" / "+(totalBytes/1048576).toFixed(1)+" MB）";fill.style.width=pc+"%";}
+let cache=null;
+try{cache=await caches.open("starshard-"+V);
+for(const k of await caches.keys())if(k.startsWith("starshard-")&&k!=="starshard-"+V)await caches.delete(k);
+}catch(e){}
+async function load(i){
+const url=parts[i]+"?v="+V;
+for(let attempt=0;attempt<3;attempt++){
+try{
+if(cache){const hit=await cache.match(url);if(hit){bufs[i]=await hit.arrayBuffer();got[i]=bufs[i].byteLength;show();return;}}
+const r=await fetch(url);if(!r.ok)throw new Error(parts[i]+" "+r.status);
+if(cache){try{await cache.put(url,r.clone());}catch(e){}}
+const reader=r.body.getReader();const chunks=[];let n=0;
+for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.byteLength;got[i]=n;show();}
+const buf=new Uint8Array(n);let o=0;for(const c of chunks){buf.set(c,o);o+=c.byteLength;}
+bufs[i]=buf.buffer;got[i]=n;show();return;
+}catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,600*(attempt+1)));}
+}}
+let next=0;
+await Promise.all(Array.from({length:Math.min(6,parts.length)},async()=>{
+while(next<parts.length)await load(next++);
+}));
+const merged=new Uint8Array(totalBytes);let off=0;
 for(const b of bufs){merged.set(new Uint8Array(b),off);off+=b.byteLength;}
 const html=new TextDecoder("utf-8").decode(merged);
-document.open();document.write(html);document.close();})().catch(e=>{document.getElementById("l").textContent="載入失敗，請重新整理："+e.message;});
+document.open();document.write(html);document.close();
+})().catch(e=>{document.getElementById("l").textContent="載入失敗，請重新整理："+e.message;});
 </script></body></html>
