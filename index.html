@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>碎星遠征隊 Starshard Expedition</title><style>body{margin:0;background:#10131f;color:#e8dcc0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}#l{text-align:center}</style></head><body><div id="l">碎星遠征隊載入中…<br><span id="p">0%</span></div><script>
 (async()=>{const parts=["part-00.txt", "part-01.txt", "part-02.txt", "part-03.txt", "part-04.txt", "part-05.txt", "part-06.txt", "part-07.txt", "part-08.txt", "part-09.txt", "part-10.txt", "part-11.txt", "part-12.txt", "part-13.txt", "part-14.txt", "part-15.txt", "part-16.txt", "part-17.txt", "part-18.txt"];const bufs=[];let done=0;
-for(const p of parts){const r=await fetch(p+"?v=1.7.2-pt");if(!r.ok)throw new Error(p);bufs.push(await r.arrayBuffer());done++;document.getElementById("p").textContent=Math.round(done/parts.length*100)+"%";}
+for(const p of parts){const r=await fetch(p+"?v=1.7.3-pt");if(!r.ok)throw new Error(p);bufs.push(await r.arrayBuffer());done++;document.getElementById("p").textContent=Math.round(done/parts.length*100)+"%";}
 const total=bufs.reduce((a,b)=>a+b.byteLength,0);const merged=new Uint8Array(total);let off=0;
 for(const b of bufs){merged.set(new Uint8Array(b),off);off+=b.byteLength;}
 const html=new TextDecoder("utf-8").decode(merged);
