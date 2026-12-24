@@ -9,26 +9,26 @@ try{cache=await caches.open("starshard-"+V);
 for(const k of await caches.keys())if(k.startsWith("starshard-")&&!k.startsWith("starshard-packs-")&&k!=="starshard-"+V)await caches.delete(k);}catch(e){}
 async function load(i){
 const url=parts[i]+"?v="+V;
-for(let attempt=0;attempt<6;attempt++){
+for(let attempt=0;attempt<12;attempt++){
 try{
 if(cache){const hit=await cache.match(url);if(hit){const b=await hit.arrayBuffer();
 if(b.byteLength===sizes[i]){bufs[i]=b;got[i]=b.byteLength;show();return;}await cache.delete(url);}}
-const ctl=new AbortController();let stall=setTimeout(()=>ctl.abort(),20000);
-const bump=()=>{clearTimeout(stall);stall=setTimeout(()=>ctl.abort(),15000);};
-const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(parts[i]+" "+r.status);bump();
+const ctl=new AbortController();let stall=setTimeout(()=>ctl.abort(),60000);
+const bump=()=>{clearTimeout(stall);stall=setTimeout(()=>ctl.abort(),45000);};
+const r=await fetch(attempt?url+"&r="+attempt+"-"+Date.now():url,{signal:ctl.signal});if(!r.ok)throw new Error(parts[i]+" "+r.status);bump();
 const reader=r.body.getReader(),chunks=[];let n=0;
-for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.byteLength;got[i]=n;show();bump();}
+try{for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.byteLength;got[i]=n;show();bump();if(n>=sizes[i])break;}}catch(e){if(n!==sizes[i])throw e;}
 clearTimeout(stall);
 if(n!==sizes[i])throw new Error(parts[i]+" 大小不符 "+n+"/"+sizes[i]);
 const buf=new Uint8Array(n);let o=0;for(const c of chunks){buf.set(c,o);o+=c.byteLength;}
 bufs[i]=buf.buffer;got[i]=n;show();
 if(cache){try{await cache.put(url,new Response(buf));}catch(e){}}
 return;
-}catch(e){got[i]=0;show();if(attempt===5)throw e;
+}catch(e){got[i]=0;show();if(attempt===11)throw e;
 st.textContent="連線不穩，自動重試中（第 "+(attempt+2)+" 次）…";
 await new Promise(r=>setTimeout(r,800*(attempt+1)));}}}
 let next=0;
-await Promise.all(Array.from({length:Math.min(6,parts.length)},async()=>{while(next<parts.length)await load(next++);}));
+await Promise.all(Array.from({length:Math.min(3,parts.length)},async()=>{while(next<parts.length)await load(next++);}));
 st.textContent="下載完成，啟動遊戲中…";
 const merged=new Uint8Array(total);let off=0;
 for(const b of bufs){merged.set(new Uint8Array(b),off);off+=b.byteLength;}
