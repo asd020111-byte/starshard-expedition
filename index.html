@@ -9,36 +9,54 @@ try{cache=await caches.open("starshard-"+V);
 for(const k of await caches.keys())if(k.startsWith("starshard-")&&!k.startsWith("starshard-packs-")&&k!=="starshard-"+V)await caches.delete(k);}catch(e){}
 async function load(i){
 const url=parts[i]+"?v="+V;
-for(let attempt=0;attempt<12;attempt++){
+if(cache){try{const hit=await cache.match(url);if(hit){const b=await hit.arrayBuffer();
+if(b.byteLength===sizes[i]){bufs[i]=b;got[i]=b.byteLength;show();return;}await cache.delete(url);}}catch(e){}}
+const chunks=[];let n=0,lastErr=null;
+for(let attempt=0;attempt<40&&n<sizes[i];attempt++){
 try{
-if(cache){const hit=await cache.match(url);if(hit){const b=await hit.arrayBuffer();
-if(b.byteLength===sizes[i]){bufs[i]=b;got[i]=b.byteLength;show();return;}await cache.delete(url);}}
 const ctl=new AbortController();let stall=setTimeout(()=>ctl.abort(),60000);
-const bump=()=>{clearTimeout(stall);stall=setTimeout(()=>ctl.abort(),45000);};
-const r=await fetch(attempt?url+"&r="+attempt+"-"+Date.now():url,{signal:ctl.signal});if(!r.ok)throw new Error(parts[i]+" "+r.status);bump();
-const reader=r.body.getReader(),chunks=[];let n=0;
-try{for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.byteLength;got[i]=n;show();bump();if(n>=sizes[i])break;}}catch(e){if(n!==sizes[i])throw e;}
+const bump=()=>{clearTimeout(stall);stall=setTimeout(()=>ctl.abort(),30000);};
+const headers=n>0?{Range:"bytes="+n+"-"}:{};
+const r=await fetch(attempt?url+"&r="+attempt+"-"+Date.now():url,{signal:ctl.signal,headers});
+if(n>0&&r.status===200){chunks.length=0;n=0;got[i]=0;show();}
+else if(r.status===416&&n>=sizes[i]){clearTimeout(stall);break;}
+else if(!r.ok&&r.status!==206)throw new Error(parts[i]+" "+r.status);
+bump();
+const reader=r.body.getReader();
+try{for(;;){const{done,value}=await reader.read();if(done)break;
+const take=Math.min(value.byteLength,sizes[i]-n);
+if(take>0){chunks.push(take===value.byteLength?value:value.subarray(0,take));n+=take;got[i]=n;show();}
+bump();if(n>=sizes[i])break;}}catch(e){if(n<sizes[i])lastErr=e;}
 clearTimeout(stall);
-if(n!==sizes[i])throw new Error(parts[i]+" 大小不符 "+n+"/"+sizes[i]);
+}catch(e){lastErr=e;}
+if(n<sizes[i]){st.textContent="連線不穩，續傳中（第 "+(i+1)+" 段 "+Math.round(n/sizes[i]*100)+"%，第 "+(attempt+2)+" 次）…";
+await new Promise(r=>setTimeout(r,Math.min(2000,300*(attempt+1))));}}
+if(n!==sizes[i])throw new Error(parts[i]+" 續傳失敗 "+n+"/"+sizes[i]+(lastErr?"（"+lastErr.message+"）":""));
 const buf=new Uint8Array(n);let o=0;for(const c of chunks){buf.set(c,o);o+=c.byteLength;}
 bufs[i]=buf.buffer;got[i]=n;show();
-if(cache){try{await cache.put(url,new Response(buf));}catch(e){}}
-return;
-}catch(e){got[i]=0;show();if(attempt===11)throw e;
-st.textContent="連線不穩，自動重試中（第 "+(attempt+2)+" 次）…";
-await new Promise(r=>setTimeout(r,800*(attempt+1)));}}}
-let next=0;
-await Promise.all(Array.from({length:Math.min(3,parts.length)},async()=>{while(next<parts.length)await load(next++);}));
+if(cache){try{await cache.put(url,new Response(buf));}catch(e){}}}
+let next=0;const errs=[];
+await Promise.all(Array.from({length:Math.min(2,parts.length)},async()=>{while(next<parts.length){const i=next++;try{await load(i);}catch(e){errs.push(e);}}}));
+if(errs.length)throw errs[0];
 st.textContent="下載完成，啟動遊戲中…";
 const merged=new Uint8Array(total);let off=0;
 for(const b of bufs){merged.set(new Uint8Array(b),off);off+=b.byteLength;}
 const B85="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~";
 const text=new TextDecoder().decode(merged);
-const gz=new Uint8Array(Math.floor(text.length/5)*4);let o=0;
-for(let i=0;i+5<=text.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*85+B85.indexOf(text[i+j]);
+const rem=text.length%5,full=text.length-rem;
+const gz=new Uint8Array(full/5*4+(rem?rem-1:0));let o=0;
+for(let i=0;i<full;i+=5){let v=0;for(let j=0;j<5;j++)v=v*85+B85.indexOf(text[i+j]);
 gz[o++]=(v>>>24)&255;gz[o++]=(v>>>16)&255;gz[o++]=(v>>>8)&255;gz[o++]=v&255;}
-const stream=new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
-const html=await new Response(stream).text();
+if(rem){let v=0;for(let j=0;j<5;j++)v=v*85+(j<rem?B85.indexOf(text[full+j]):84);
+for(let j=0;j<rem-1;j++)gz[o++]=(v>>>(24-8*j))&255;}
+let html;
+try{const stream=new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+html=await new Response(stream).text();}
+catch(e){throw new Error("解壓失敗（"+e.message+"），請重新載入");}
+try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(html));
+const hex=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");
+if(hex!==SHA){if(cache)for(const p of parts)await cache.delete(p+"?v="+V);
+throw new Error("檔案校驗不符，已清除快取請重新載入");}}catch(e){if(e.message.includes("校驗"))throw e;}
 document.open();document.write(html);document.close();
 })().catch(e=>{document.getElementById("s").textContent="載入失敗："+e.message+"。請確認網路後重新載入（已下載部分會保留）。";
 const b=document.getElementById("retry");b.hidden=false;b.onclick=()=>location.reload();});
