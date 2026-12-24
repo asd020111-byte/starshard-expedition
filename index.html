@@ -1,38 +1,22 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>碎星遠征隊 Starshard Expedition</title><style>body{margin:0;background:#10131f;color:#e8dcc0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}#l{text-align:center;width:72vw;max-width:340px}#bar{height:10px;border:1px solid #c8a75a;border-radius:6px;margin:14px 0 8px;overflow:hidden}#fill{height:100%;width:0;background:linear-gradient(90deg,#c8a75a,#ffe9a8);transition:width .15s}#s{opacity:.8;font-size:13px;margin-top:8px;min-height:18px}#retry{margin-top:14px;padding:10px 22px;font-size:16px;border:1px solid #c8a75a;border-radius:8px;background:#1c2440;color:#ffe9a8;cursor:pointer}</style></head><body><div id="l">碎星遠征隊載入中…<div id="bar"><div id="fill"></div></div><span id="p">0%</span><div id="s">連線中…</div><button id="retry" hidden>重新載入</button><button id="clearcache" hidden>清除快取並重載</button></div><script>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>碎星遠征隊 Starshard Expedition</title><style>body{margin:0;background:#10131f;color:#e8dcc0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}#l{text-align:center;width:72vw;max-width:340px}#bar{height:10px;border:1px solid #c8a75a;border-radius:6px;margin:14px 0 8px;overflow:hidden}#fill{height:100%;width:0;background:linear-gradient(90deg,#c8a75a,#ffe9a8);transition:width .15s}#s{opacity:.8;font-size:13px;margin-top:8px;min-height:18px}button{margin-top:14px;padding:10px 22px;font-size:16px;border:1px solid #c8a75a;border-radius:8px;background:#1c2440;color:#ffe9a8;cursor:pointer}</style></head><body><div id="l">碎星遠征隊載入中…<div id="bar"><div id="fill"></div></div><span id="p">0%</span><div id="s">連線中…</div><button id="retry" hidden>重新載入</button></div><script>
 (async()=>{
-const V="1.7.60-pt",parts=["part-1.7.60-pt-00.txt", "part-1.7.60-pt-01.txt", "part-1.7.60-pt-02.txt", "part-1.7.60-pt-03.txt", "part-1.7.60-pt-04.txt", "part-1.7.60-pt-05.txt", "part-1.7.60-pt-06.txt", "part-1.7.60-pt-07.txt", "part-1.7.60-pt-08.txt", "part-1.7.60-pt-09.txt", "part-1.7.60-pt-10.txt"],sizes=[4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 4000000, 3796053];
-const totalBytes=sizes.reduce((a,b)=>a+b,0);
-const got=new Array(parts.length).fill(0),bufs=new Array(parts.length);
+const V="1.7.61-pt",parts=["part-1.7.61-pt-00.txt", "part-1.7.61-pt-01.txt", "part-1.7.61-pt-02.txt", "part-1.7.61-pt-03.txt", "part-1.7.61-pt-04.txt", "part-1.7.61-pt-05.txt", "part-1.7.61-pt-06.txt", "part-1.7.61-pt-07.txt", "part-1.7.61-pt-08.txt", "part-1.7.61-pt-09.txt"],sizes=[3900000, 3900000, 3900000, 3900000, 3900000, 3900000, 3900000, 3900000, 3900000, 651895],SHA="527539cecbc8c8a711cbfd7bedf4399ea9ba27788b0a5ae52947bdbca75164ab";
+const total=sizes.reduce((a,b)=>a+b,0),got=new Array(parts.length).fill(0),bufs=new Array(parts.length);
 const el=document.getElementById("p"),fill=document.getElementById("fill"),st=document.getElementById("s");
-const t0=Date.now();let lastBytes=0,lastT=t0;
-function show(){const done=got.reduce((a,b)=>a+b,0);const pc=Math.min(100,Math.round(done/totalBytes*100));el.textContent=pc+"%（"+(done/1048576).toFixed(1)+" / "+(totalBytes/1048576).toFixed(1)+" MB）";fill.style.width=pc+"%";
-const now=Date.now();if(now-lastT>=1000){const rate=(done-lastBytes)/(now-lastT)*1000;lastBytes=done;lastT=now;
-if(done<totalBytes)st.textContent=rate>1024?"下載中… "+(rate/1048576).toFixed(1)+" MB/s，約剩 "+Math.max(1,Math.round((totalBytes-done)/rate))+" 秒":"連線中，請稍候…";}}
+function show(){const d=got.reduce((a,b)=>a+b,0),pc=Math.min(100,Math.round(d/total*100));el.textContent=pc+"%（"+(d/1048576).toFixed(1)+" / "+(total/1048576).toFixed(1)+" MB）";fill.style.width=pc+"%";}
 let cache=null;
 try{cache=await caches.open("starshard-"+V);
-// Batch 350: prune only old CORE caches. starshard-packs-* is the
-// game"s persistent lazy-pack cache (see pixel-char.ts); deleting
-// it here on every boot made it never hit. The game prunes old
-// pack caches itself, keeping its current pack version.
-for(const k of await caches.keys())if(k.startsWith("starshard-")&&!k.startsWith("starshard-packs-")&&k!=="starshard-"+V)await caches.delete(k);
-}catch(e){}
+for(const k of await caches.keys())if(k.startsWith("starshard-")&&!k.startsWith("starshard-packs-")&&k!=="starshard-"+V)await caches.delete(k);}catch(e){}
 async function load(i){
 const url=parts[i]+"?v="+V;
-// Batch 164: stall timeout + more retries. A part that sends no
-// bytes for 15s is aborted and retried (was: one hung fetch froze
-// the whole loader at the same % forever). Cache is only written
-// after a part completes at its exact expected size, and a cached
-// part with the wrong size is discarded and refetched.
 for(let attempt=0;attempt<6;attempt++){
 try{
 if(cache){const hit=await cache.match(url);if(hit){const b=await hit.arrayBuffer();
-if(b.byteLength===sizes[i]){bufs[i]=b;got[i]=b.byteLength;show();return;}
-await cache.delete(url);}}
+if(b.byteLength===sizes[i]){bufs[i]=b;got[i]=b.byteLength;show();return;}await cache.delete(url);}}
 const ctl=new AbortController();let stall=setTimeout(()=>ctl.abort(),20000);
 const bump=()=>{clearTimeout(stall);stall=setTimeout(()=>ctl.abort(),15000);};
-const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(parts[i]+" "+r.status);
-bump();
-const reader=r.body.getReader();const chunks=[];let n=0;
+const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(parts[i]+" "+r.status);bump();
+const reader=r.body.getReader(),chunks=[];let n=0;
 for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.byteLength;got[i]=n;show();bump();}
 clearTimeout(stall);
 if(n!==sizes[i])throw new Error(parts[i]+" 大小不符 "+n+"/"+sizes[i]);
@@ -40,23 +24,22 @@ const buf=new Uint8Array(n);let o=0;for(const c of chunks){buf.set(c,o);o+=c.byt
 bufs[i]=buf.buffer;got[i]=n;show();
 if(cache){try{await cache.put(url,new Response(buf));}catch(e){}}
 return;
-}catch(e){got[i]=0;show();
-if(attempt===5)throw e;
+}catch(e){got[i]=0;show();if(attempt===5)throw e;
 st.textContent="連線不穩，自動重試中（第 "+(attempt+2)+" 次）…";
-await new Promise(r=>setTimeout(r,800*(attempt+1)));}
-}}
+await new Promise(r=>setTimeout(r,800*(attempt+1)));}}}
 let next=0;
-await Promise.all(Array.from({length:Math.min(6,parts.length)},async()=>{
-while(next<parts.length)await load(next++);
-}));
+await Promise.all(Array.from({length:Math.min(6,parts.length)},async()=>{while(next<parts.length)await load(next++);}));
 st.textContent="下載完成，啟動遊戲中…";
-const merged=new Uint8Array(totalBytes);let off=0;
+const merged=new Uint8Array(total);let off=0;
 for(const b of bufs){merged.set(new Uint8Array(b),off);off+=b.byteLength;}
-const html=new TextDecoder("utf-8").decode(merged);
+const B85="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~";
+const text=new TextDecoder().decode(merged);
+const gz=new Uint8Array(Math.floor(text.length/5)*4);let o=0;
+for(let i=0;i+5<=text.length;i+=5){let v=0;for(let j=0;j<5;j++)v=v*85+B85.indexOf(text[i+j]);
+gz[o++]=(v>>>24)&255;gz[o++]=(v>>>16)&255;gz[o++]=(v>>>8)&255;gz[o++]=v&255;}
+const stream=new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+const html=await new Response(stream).text();
 document.open();document.write(html);document.close();
-})().catch(e=>{
-document.getElementById("s").textContent="載入失敗："+e.message+"。請確認網路後重新載入（已下載部分會保留）。";
-const b=document.getElementById("retry");b.hidden=false;b.onclick=()=>location.reload();
-const cb=document.getElementById("clearcache");cb.hidden=false;cb.onclick=async()=>{try{for(const k of await caches.keys())if(k.startsWith("starshard-"))await caches.delete(k);}catch(e){}location.reload();};
-});
+})().catch(e=>{document.getElementById("s").textContent="載入失敗："+e.message+"。請確認網路後重新載入（已下載部分會保留）。";
+const b=document.getElementById("retry");b.hidden=false;b.onclick=()=>location.reload();});
 </script></body></html>
