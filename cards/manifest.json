@@ -1,0 +1,374 @@
+{
+ "count": 60,
+ "totalBytes": 2426868,
+ "size": 512,
+ "cards": [
+  {
+   "id": "shard-mite",
+   "name": "碎屑獸",
+   "path": "cards/shard-mite.webp",
+   "bytes": 31622
+  },
+  {
+   "id": "prism-bug",
+   "name": "棱晶蟲",
+   "path": "cards/prism-bug.webp",
+   "bytes": 35682
+  },
+  {
+   "id": "dust-bat",
+   "name": "浮塵蝠",
+   "path": "cards/dust-bat.webp",
+   "bytes": 24520
+  },
+  {
+   "id": "fallen-warden",
+   "name": "墜星守望者",
+   "path": "cards/fallen-warden.webp",
+   "bytes": 26656
+  },
+  {
+   "id": "starcore-colossus",
+   "name": "星核巨像",
+   "path": "cards/starcore-colossus.webp",
+   "bytes": 51192,
+   "fix": "gamma0.82 brighten only; ARMS NOT FIXABLE programmatically",
+   "needsRedraw": "兩臂非四臂，程式無法修，需單張重抽"
+  },
+  {
+   "id": "mist-fin",
+   "name": "霧鰭躍魚",
+   "path": "cards/mist-fin.webp",
+   "bytes": 46908
+  },
+  {
+   "id": "tide-jelly",
+   "name": "潮泡水母",
+   "path": "cards/tide-jelly.webp",
+   "bytes": 36164
+  },
+  {
+   "id": "barnacle-beast",
+   "name": "沉船藤壺獸",
+   "path": "cards/barnacle-beast.webp",
+   "bytes": 47446
+  },
+  {
+   "id": "fog-lantern-keeper",
+   "name": "霧燈守船者",
+   "path": "cards/fog-lantern-keeper.webp",
+   "bytes": 23324
+  },
+  {
+   "id": "anchor-horn-leviathan",
+   "name": "錨角霧王",
+   "path": "cards/anchor-horn-leviathan.webp",
+   "bytes": 47734
+  },
+  {
+   "id": "ember-mite",
+   "name": "熔渣跳蟲",
+   "path": "cards/ember-mite.webp",
+   "bytes": 36152,
+   "fix": "zoom-crop 440->480 + gamma0.62 + sat1.25"
+  },
+  {
+   "id": "magma-beetle",
+   "name": "熔岩甲蟲",
+   "path": "cards/magma-beetle.webp",
+   "bytes": 52052
+  },
+  {
+   "id": "spark-wisp",
+   "name": "火花蝠群",
+   "path": "cards/spark-wisp.webp",
+   "bytes": 41236
+  },
+  {
+   "id": "ember-overseer",
+   "name": "熔核監工獸",
+   "path": "cards/ember-overseer.webp",
+   "bytes": 37152,
+   "fix": "zoom-crop 440->480 + gamma0.70 + sat1.20"
+  },
+  {
+   "id": "rift-heart-beast",
+   "name": "裂谷熔心獸",
+   "path": "cards/rift-heart-beast.webp",
+   "bytes": 46312
+  },
+  {
+   "id": "frost-thorn-wolf",
+   "name": "冰棘狼",
+   "path": "cards/frost-thorn-wolf.webp",
+   "bytes": 30990
+  },
+  {
+   "id": "snow-veil-wraith",
+   "name": "雪幕幽靈",
+   "path": "cards/snow-veil-wraith.webp",
+   "bytes": 25072
+  },
+  {
+   "id": "glacier-tortoise",
+   "name": "冰殼巨龜",
+   "path": "cards/glacier-tortoise.webp",
+   "bytes": 42348
+  },
+  {
+   "id": "frost-crown-bear",
+   "name": "霜冠騎士獸",
+   "path": "cards/frost-crown-bear.webp",
+   "bytes": 46502
+  },
+  {
+   "id": "shattered-moon-dragon",
+   "name": "碎月冰龍獸",
+   "path": "cards/shattered-moon-dragon.webp",
+   "bytes": 57538
+  },
+  {
+   "id": "void-star-grub",
+   "name": "虛空噬星蟲",
+   "path": "cards/void-star-grub.webp",
+   "bytes": 49986
+  },
+  {
+   "id": "throne-gargoyle",
+   "name": "王座石像鬼",
+   "path": "cards/throne-gargoyle.webp",
+   "bytes": 58104
+  },
+  {
+   "id": "star-remnant-priest",
+   "name": "星骸祭司",
+   "path": "cards/star-remnant-priest.webp",
+   "bytes": 44482
+  },
+  {
+   "id": "throne-gatekeeper",
+   "name": "王座守門將",
+   "path": "cards/throne-gatekeeper.webp",
+   "bytes": 53564
+  },
+  {
+   "id": "fallen-star-monarch",
+   "name": "墜星君王",
+   "path": "cards/fallen-star-monarch.webp",
+   "bytes": 47860
+  },
+  {
+   "id": "moss-golem",
+   "name": "苔岩芽獸",
+   "path": "cards/moss-golem.webp",
+   "bytes": 30740
+  },
+  {
+   "id": "lantern-wisp",
+   "name": "紫燈靈",
+   "path": "cards/lantern-wisp.webp",
+   "bytes": 28270
+  },
+  {
+   "id": "moss-knight",
+   "name": "苔岩騎士將",
+   "path": "cards/moss-knight.webp",
+   "bytes": 41494
+  },
+  {
+   "id": "coral-crab",
+   "name": "珊瑚珍珠蟹",
+   "path": "cards/coral-crab.webp",
+   "bytes": 62798
+  },
+  {
+   "id": "isle-turtle",
+   "name": "浮島龜",
+   "path": "cards/isle-turtle.webp",
+   "bytes": 32340
+  },
+  {
+   "id": "ghost-captain",
+   "name": "霧海船長",
+   "path": "cards/ghost-captain.webp",
+   "bytes": 27046
+  },
+  {
+   "id": "lava-snail",
+   "name": "熔殼蝸牛",
+   "path": "cards/lava-snail.webp",
+   "bytes": 55548
+  },
+  {
+   "id": "ember-boar",
+   "name": "熔鬃野豬",
+   "path": "cards/ember-boar.webp",
+   "bytes": 51068
+  },
+  {
+   "id": "forge-bull",
+   "name": "熔爐魔牛",
+   "path": "cards/forge-bull.webp",
+   "bytes": 60318
+  },
+  {
+   "id": "frost-fox",
+   "name": "冰晶狐",
+   "path": "cards/frost-fox.webp",
+   "bytes": 45252
+  },
+  {
+   "id": "moon-owl",
+   "name": "碎月梟",
+   "path": "cards/moon-owl.webp",
+   "bytes": 49436
+  },
+  {
+   "id": "frost-stag",
+   "name": "霜冠鹿王",
+   "path": "cards/frost-stag.webp",
+   "bytes": 63356
+  },
+  {
+   "id": "void-moth",
+   "name": "虛空星蛾",
+   "path": "cards/void-moth.webp",
+   "bytes": 56054
+  },
+  {
+   "id": "anchor-jelly",
+   "name": "星錨水母",
+   "path": "cards/anchor-jelly.webp",
+   "bytes": 40100
+  },
+  {
+   "id": "void-executioner",
+   "name": "虛空處刑者",
+   "path": "cards/void-executioner.webp",
+   "bytes": 44316
+  },
+  {
+   "id": "goblin-king",
+   "name": "盜寶哥布林王",
+   "path": "cards/goblin-king.webp",
+   "bytes": 69036,
+   "fix": "resize 1024->512"
+  },
+  {
+   "id": "xmas-snowman",
+   "name": "星雪雪人怪",
+   "path": "cards/xmas-snowman.webp",
+   "bytes": 29504
+  },
+  {
+   "id": "xmas-gingerbread",
+   "name": "薑餅巨像",
+   "path": "cards/xmas-gingerbread.webp",
+   "bytes": 38064
+  },
+  {
+   "id": "xmas-reindeer",
+   "name": "紅鼻馴鹿靈",
+   "path": "cards/xmas-reindeer.webp",
+   "bytes": 24704
+  },
+  {
+   "id": "xmas-tree-mimic",
+   "name": "聖誕樹擬態怪",
+   "path": "cards/xmas-tree-mimic.webp",
+   "bytes": 37302
+  },
+  {
+   "id": "xmas-ice-queen",
+   "name": "冰雪女王影",
+   "path": "cards/xmas-ice-queen.webp",
+   "bytes": 20150
+  },
+  {
+   "id": "xmas-nutcracker",
+   "name": "胡桃鉗衛兵",
+   "path": "cards/xmas-nutcracker.webp",
+   "bytes": 23350
+  },
+  {
+   "id": "xmas-gift-crab",
+   "name": "禮物盒巨蟹",
+   "path": "cards/xmas-gift-crab.webp",
+   "bytes": 28752
+  },
+  {
+   "id": "xmas-stag-king",
+   "name": "星雪鹿王",
+   "path": "cards/xmas-stag-king.webp",
+   "bytes": 30818
+  },
+  {
+   "id": "mirror-shard-beast",
+   "name": "鏡屑獸",
+   "path": "cards/mirror-shard-beast.webp",
+   "bytes": 46888
+  },
+  {
+   "id": "reflection-bat",
+   "name": "倒影蝠",
+   "path": "cards/reflection-bat.webp",
+   "bytes": 30116
+  },
+  {
+   "id": "silver-mist-acolyte",
+   "name": "銀霧侍",
+   "path": "cards/silver-mist-acolyte.webp",
+   "bytes": 26604
+  },
+  {
+   "id": "cracked-mirror-beetle",
+   "name": "裂鏡甲蟲",
+   "path": "cards/cracked-mirror-beetle.webp",
+   "bytes": 46324
+  },
+  {
+   "id": "twin-jelly",
+   "name": "雙生水母",
+   "path": "cards/twin-jelly.webp",
+   "bytes": 33928
+  },
+  {
+   "id": "hourglass-scorpion",
+   "name": "時砂蠍",
+   "path": "cards/hourglass-scorpion.webp",
+   "bytes": 36904
+  },
+  {
+   "id": "mirror-gate-guard",
+   "name": "鏡門守衛",
+   "path": "cards/mirror-gate-guard.webp",
+   "bytes": 17114,
+   "fix": "zoom-crop 360->480 (x1.33) + gamma0.90"
+  },
+  {
+   "id": "echo-songstress",
+   "name": "迴聲歌者",
+   "path": "cards/echo-songstress.webp",
+   "bytes": 39198
+  },
+  {
+   "id": "mirror-knight",
+   "name": "鏡面騎士",
+   "path": "cards/mirror-knight.webp",
+   "bytes": 38072
+  },
+  {
+   "id": "inverted-star-disc-warden",
+   "name": "倒懸星盤守",
+   "path": "cards/inverted-star-disc-warden.webp",
+   "bytes": 26552,
+   "fix": "shrink inner to 88% + top fade + gamma0.92"
+  },
+  {
+   "id": "mirror-star-queen",
+   "name": "鏡星女王・伊瑟琳",
+   "path": "cards/mirror-star-queen.webp",
+   "bytes": 54754
+  }
+ ]
+}
