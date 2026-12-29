@@ -1,4 +1,4 @@
-import{d as C,e as O,c as f,i as A,p as x,b as E,H as N,a as U,g as z,f as J,s as K,l as M,h as Y,n as F,m as q}from"./index-CW9HOjLf.js";const v=N,g=["novice","starblade","prism","ranger"],X=[["","見習（劍）"],["starblade","星刃行者"],["prism","棱鏡術士"],["ranger","巡星獵手"]];async function _(H){const I=new URLSearchParams(location.search),T=I.get("contact"),R=I.get("haircheck")==="1";H.innerHTML=`
+import{d as C,e as O,c as f,i as A,p as x,b as E,H as N,a as U,g as z,f as J,s as K,l as M,h as Y,n as F,m as q}from"./index-BCqabasW.js";const v=N,g=["novice","starblade","prism","ranger"],X=[["","見習（劍）"],["starblade","星刃行者"],["prism","棱鏡術士"],["ranger","巡星獵手"]];async function _(H){const I=new URLSearchParams(location.search),T=I.get("contact"),R=I.get("haircheck")==="1";H.innerHTML=`
     <div class="cal-tool">
       <h1>紙娃娃校準工具</h1>
       <div class="cal-controls" id="cal-controls"></div>
