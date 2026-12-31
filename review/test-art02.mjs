@@ -5,7 +5,7 @@ const source=fs.readFileSync(process.argv[2]??'art02/game.rebased.html','utf8');
 const take=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return source.slice(i,j)};
 const calls=[],ctx=vm.createContext({ART01:true,z:{degradeTier:0,feedbackSettings:{reduceFlash:false}},xd:16,ag:32,calls, Z9:id=>({sword:'sword1',bow:'longbow',wand:'wand1',hammer:'greatsword'}[id]??null),Ul:{fromKey:null,duration:0,cap:0}});
 const functions=take('function Ju(', 'function cDt(')+take('function art02Action(', 'function fy(')+take('function art01Family(', 'function art01MakeTextures(');
-const methods=take('art01Peak(id,x,y,angle,weight){','updateFx581(t){')+take('art01Cue(cue,gain,spatial,gateMs=200){','swingWhoosh747(e,weapon){');
+const methods=take('art01Peak(id,x,y,angle,weight){','updateFx581(t){')+take('art01Cue(cue,gain,spatial,gateMs=200','swingWhoosh747(e,weapon){');
 vm.runInContext(functions+';class Probe{'+methods+'};globalThis.p=new Probe()',ctx);
 const run=s=>vm.runInContext(s,ctx);
 let total=0;
