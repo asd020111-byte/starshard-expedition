@@ -1,0 +1,13 @@
+sim_seconds,enemies,kills,game_fps,tier,heap_MiB,casts,active_fx,frame_prefix
+2.6,114,0,12,3,291,5,5,n:gattack:doll:2:r
+3.3,56,58,14,3,273,5,5,e:gattack:doll:2:r
+4.1,56,58,26,3,277,5,1,e:gattack:doll:2:r
+4.9,55,59,16,3,277,6,1,sw:gattack:doll:2:
+5.7,20,101,15,3,293,7,2,w:gattack:doll:2:r
+6.9,26,101,51,3,298,7,1,w:idle:doll:2:read
+7.7,30,104,18,3,310,8,1,ne:walk:doll:2:rea
+8.8,36,104,22,3,320,9,2,ne:idle:doll:2:rea
+9.7,40,106,42,3,326,10,2,ne:walk:doll:2:rea
+10.8,46,107,24,3,339,11,2,nw:idle:doll:2:rea
+11.8,53,108,41,3,302,11,0,n:idle:doll:2:read
+12.9,60,108,38,3,305,13,2,n:gattack:doll:2:r

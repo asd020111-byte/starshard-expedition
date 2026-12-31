@@ -1,0 +1,23 @@
+e:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|e|char571:walk:9|-|-|-|none
+w:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|w|char571:walk:0|-|-|-|none
+s:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|s|char571:walk:21|-|-|-|none
+n:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|n|char571:walk:7|-|-|-|none
+se:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|se|char571:walk:7|-|-|-|none
+nw:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|nw|char571:walk:29|-|-|-|none
+sw:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|sw|char571:walk:5|-|-|-|none
+ne:walk:doll:1:ready:m|centerpart|brown|amber|fair|novice|-|ne|char571:walk:17|-|-|-|none
+e:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|e|char571:walk:7|-|-|-|none
+w:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|w|char571:walk:24|-|-|-|none
+s:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|s|char571:walk:11|-|-|-|none
+n:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|n|char571:walk:1|-|-|-|none
+se:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|se|char571:walk:26|-|-|-|none
+nw:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|nw|char571:walk:24|-|-|-|none
+sw:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|sw|char571:walk:13|-|-|-|none
+ne:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|ne|char571:walk:12|-|-|-|none
+se:walk:doll:1:ready:f|ponytail|brown|amber|fair|novice|-|se|char571:walk:10|-|-|-|none
+sword1 [33, 9701, ['combo-dash', 'combo-flurry', 'wave-domain', 'auto', 'wave-scar', 'mech543:crit-nova', 'mech543:wind-echo', 'identity:blade-combo', 'combo-whirl']]
+greatsword [31, 1985, ['mech543:crit-nova', 'breaker-quake']]
+wand1 [33, 3153, ['auto', 'mech543:crit-nova', 'mech543:wind-echo', 'field-anchor', 'chain-beam', 'chain-rain']]
+longstaff [34, 2673, ['identity:prism-nova', 'puppet-conduct', 'puppet-rain', 'puppet-fusion', 'combo:wall-slam', 'puppet-thread', 'auto']]
+crossbow1 [34, 1477, ['auto', 'snipe-mark', 'combo:wall-slam', 'trap-volley']]
+longbow [32, 1989, ['auto', 'rain-charge', 'combo:wall-slam', 'mech543:wind-echo', 'rain-volley']]
